@@ -1,16 +1,89 @@
-# React + Vite
+<div align="center">
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+# Ayesha Rasheed
 
-Currently, two official plugins are available:
+### AI/ML Engineer · Full-Stack Developer
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+An interactive portfolio showcasing applied AI, machine learning, computer vision, and web projects.
 
-## React Compiler
+[View the live portfolio](https://portfolio-ayesha-rasheed.vercel.app) · [Explore the projects](https://portfolio-ayesha-rasheed.vercel.app/projects)
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+<br />
 
-## Expanding the ESLint configuration
+![React](https://img.shields.io/badge/React-19-149eca?logo=react&logoColor=white)
+![Vite](https://img.shields.io/badge/Vite-8-646cff?logo=vite&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-ES2020-f7df1e?logo=javascript&logoColor=222)
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+<br />
+
+[![Portfolio preview](public/assets/og-image.png)](https://portfolio-ayesha-rasheed.vercel.app)
+
+</div>
+
+---
+
+## About
+
+This portfolio brings together Ayesha's engineering work, experience, and selected projects in one responsive, motion-rich website. It is built with React and Vite, with dedicated pages for the portfolio, background, projects, and contact.
+
+## Highlights
+
+- **Project explorer** — filter work by area and open detailed project views.
+- **Motion-led interface** — page transitions, animated sections, and interactive visual details.
+- **Responsive navigation** — designed for desktop and mobile layouts.
+- **Theme switcher** — change the appearance of the site.
+- **Accessible cursor effects** — custom cursor interactions are limited to fine pointers and respect reduced-motion preferences.
+- **Contact page** — find direct ways to connect.
+- **Search and sharing metadata** — page title, description, and social preview image are configured.
+
+## Built with
+
+- React 19 and React Router
+- Vite 8
+- Framer Motion and GSAP
+- Lucide React
+- Fontsource
+
+## Run locally
+
+**Requirements:** Node.js 20.19+ or 22.12+ and npm.
+
+```bash
+git clone https://github.com/ayse-hatun/POrtfolio-AyeshaRAsheed.git
+cd POrtfolio-AyeshaRAsheed
+npm install
+npm run dev
+```
+
+Vite prints the local development URL after startup.
+
+## Build and checks
+
+```bash
+npm run lint
+npm run build
+npm run preview
+```
+
+The production build is written to `dist/`.
+
+## Deploy
+
+The project is configured for Vercel. Import the GitHub repository into Vercel; the included `vercel.json` sets `dist` as the output directory.
+
+## Project layout
+
+```text
+src/
+  components/   Shared interface components
+  pages/        Home, About, Projects, and Contact pages
+  utils/        Shared motion settings
+public/
+  assets/       Portfolio artwork and project images
+```
+
+## Connect
+
+- [GitHub](https://github.com/ayse-hatun)
+- [LinkedIn](https://www.linkedin.com/in/ayesha-rasheed-khan/)
+- [Portfolio](https://portfolio-ayesha-rasheed.vercel.app)

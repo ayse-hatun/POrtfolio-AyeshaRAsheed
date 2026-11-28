@@ -1,21 +1,46 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { motion } from 'framer-motion'
-import { Mail, MapPin, ArrowRight, Loader2, CheckCircle2, Clock } from 'lucide-react'
+import { Mail, MapPin, ArrowRight, Loader2, CheckCircle2, AlertCircle, Clock } from 'lucide-react'
+import emailjs from '@emailjs/browser'
 import { LinkedinIcon, GithubIcon } from '../components/Icons'
-import { transitionPremium, fadeUp, staggerContainer } from '../utils/motion'
+import { fadeUp, staggerContainer } from '../utils/motion'
 import Magnetic from '../components/Magnetic'
 import './Contact.css'
 
+// ── EmailJS credentials ──
+// Sign up at emailjs.com (free tier: 200 emails/month)
+// Replace these values with your actual EmailJS service/template/public key
+const EMAILJS_SERVICE_ID  = import.meta.env.VITE_EMAILJS_SERVICE_ID  || 'YOUR_SERVICE_ID'
+const EMAILJS_TEMPLATE_ID = import.meta.env.VITE_EMAILJS_TEMPLATE_ID || 'YOUR_TEMPLATE_ID'
+const EMAILJS_PUBLIC_KEY  = import.meta.env.VITE_EMAILJS_PUBLIC_KEY  || 'YOUR_PUBLIC_KEY'
+
 const contactInfo = [
-  { icon: <Mail size={18} strokeWidth={1} />, label: 'EMAIL',    value: 'ayesharasheedkhan64@gmail.com', href: 'mailto:ayesharasheedkhan64@gmail.com' },
-  { icon: <LinkedinIcon size={18} strokeWidth={1} />, label: 'LINKEDIN', value: 'linkedin.com/in/ayesha-rasheed-khan', href: 'https://www.linkedin.com/in/ayesha-rasheed-khan/' },
-  { icon: <GithubIcon size={18} strokeWidth={1} />, label: 'GITHUB',   value: 'github.com/ayse-hatun', href: 'https://github.com/ayse-hatun/' },
+  {
+    icon: <Mail size={18} strokeWidth={1} />,
+    label: 'EMAIL',
+    value: 'ayesharasheedkhan64@gmail.com',
+    href: 'mailto:ayesharasheedkhan64@gmail.com',
+  },
+  {
+    icon: <LinkedinIcon size={18} strokeWidth={1} />,
+    label: 'LINKEDIN',
+    value: 'linkedin.com/in/ayesha-rasheed-khan',
+    href: 'https://www.linkedin.com/in/ayesha-rasheed-khan/',
+  },
+  {
+    icon: <GithubIcon size={18} strokeWidth={1} />,
+    label: 'GITHUB',
+    value: 'github.com/ayse-hatun',
+    href: 'https://github.com/ayse-hatun/',
+  },
 ]
 
 export default function Contact() {
+  const formRef = useRef(null)
   const [formData, setFormData] = useState({ name: '', email: '', subject: '', message: '' })
-  const [status, setStatus]     = useState('idle') // idle | loading | success | error
-  const [time, setTime]         = useState(new Date())
+  const [status, setStatus] = useState('idle') // idle | loading | success | error
+  const [errorMsg, setErrorMsg] = useState('')
+  const [time, setTime] = useState(new Date())
 
   useEffect(() => {
     const timer = setInterval(() => setTime(new Date()), 1000)
@@ -27,7 +52,7 @@ export default function Contact() {
     hour: '2-digit',
     minute: '2-digit',
     second: '2-digit',
-    hour12: true
+    hour12: true,
   })
 
   const handleChange = e =>
@@ -36,11 +61,35 @@ export default function Contact() {
   const handleSubmit = async e => {
     e.preventDefault()
     setStatus('loading')
-    // Simulate API call
-    await new Promise(r => setTimeout(r, 2000))
-    setStatus('success')
-    setFormData({ name: '', email: '', subject: '', message: '' })
-    setTimeout(() => setStatus('idle'), 5000)
+    setErrorMsg('')
+
+    // EmailJS template variables — match these to your EmailJS template
+    const templateParams = {
+      from_name:    formData.name,
+      from_email:   formData.email,
+      subject:      formData.subject,
+      message:      formData.message,
+      to_name:      'Ayesha',
+      reply_to:     formData.email,
+    }
+
+    try {
+      await emailjs.send(
+        EMAILJS_SERVICE_ID,
+        EMAILJS_TEMPLATE_ID,
+        templateParams,
+        EMAILJS_PUBLIC_KEY
+      )
+      setStatus('success')
+      setFormData({ name: '', email: '', subject: '', message: '' })
+      // Reset after 6 seconds so the user can send another message
+      setTimeout(() => setStatus('idle'), 6000)
+    } catch (err) {
+      console.error('EmailJS error:', err)
+      setErrorMsg('Could not send your message. Please email me directly at ayesharasheedkhan64@gmail.com')
+      setStatus('error')
+      setTimeout(() => setStatus('idle'), 8000)
+    }
   }
 
   return (
@@ -54,8 +103,12 @@ export default function Contact() {
       <section className="section contact-hero">
         <div className="container">
           <motion.div className="section-header" variants={fadeUp}>
-            <p className="uppercase-sm">Get in Touch / —</p>
-            <h1 className="section-title-large">Contact Me</h1>
+            <p className="uppercase-sm">Let's Connect / —</p>
+            <h1 className="section-title-large">Get In Touch</h1>
+            <p className="contact-subtitle">
+              I'm actively looking for Junior AI/ML and Full-Stack Engineering roles.
+              If you have a project, opportunity, or just want to talk tech — I'd love to hear from you.
+            </p>
           </motion.div>
         </div>
       </section>
@@ -65,80 +118,103 @@ export default function Contact() {
         <div className="container">
           <div className="contact-grid-stark">
             {/* Form Side */}
-            <motion.div 
+            <motion.div
               className="contact-form-side"
               variants={staggerContainer(0.1)}
               initial="initial"
               whileInView="animate"
               viewport={{ once: true }}
             >
-              <form className="contact-form-stark" onSubmit={handleSubmit}>
+              <form
+                ref={formRef}
+                className="contact-form-stark"
+                onSubmit={handleSubmit}
+                noValidate
+              >
                 <div className="contact-form-stark__grid">
                   <motion.div className="contact-field-stark" variants={fadeUp}>
-                    <label className="uppercase-sm" htmlFor="name">Full Name</label>
+                    <label className="contact-field-stark__label" htmlFor="name">Full Name</label>
                     <input
                       id="name"
                       name="name"
                       type="text"
-                      placeholder="Write your name here"
+                      placeholder="Your name"
                       value={formData.name}
                       onChange={handleChange}
                       required
+                      disabled={status === 'loading'}
                     />
                   </motion.div>
                   <motion.div className="contact-field-stark" variants={fadeUp}>
-                    <label className="uppercase-sm" htmlFor="email">Email Address</label>
+                    <label className="contact-field-stark__label" htmlFor="email">Email Address</label>
                     <input
                       id="email"
                       name="email"
                       type="email"
-                      placeholder="Your@email.com"
+                      placeholder="your@email.com"
                       value={formData.email}
                       onChange={handleChange}
                       required
+                      disabled={status === 'loading'}
                     />
                   </motion.div>
                 </div>
 
                 <motion.div className="contact-field-stark" variants={fadeUp}>
-                  <label className="uppercase-sm" htmlFor="subject">Subject</label>
+                  <label className="contact-field-stark__label" htmlFor="subject">Subject</label>
                   <input
                     id="subject"
                     name="subject"
                     type="text"
-                    placeholder="Briefly describe your inquiry"
+                    placeholder="Role opportunity / Project collaboration / Just saying hi"
                     value={formData.subject}
                     onChange={handleChange}
                     required
+                    disabled={status === 'loading'}
                   />
                 </motion.div>
 
                 <motion.div className="contact-field-stark" variants={fadeUp}>
-                  <label className="uppercase-sm" htmlFor="message">Message</label>
+                  <label className="contact-field-stark__label" htmlFor="message">Message</label>
                   <textarea
                     id="message"
                     name="message"
-                    placeholder="Tell me more about your project..."
+                    placeholder="Tell me about the role, project, or what's on your mind..."
                     rows={6}
                     value={formData.message}
                     onChange={handleChange}
                     required
+                    disabled={status === 'loading'}
                   />
                 </motion.div>
 
-                <motion.button 
-                  type="submit" 
+                {/* Error message */}
+                {status === 'error' && (
+                  <motion.div
+                    className="contact-form-error"
+                    initial={{ opacity: 0, y: -8 }}
+                    animate={{ opacity: 1, y: 0 }}
+                  >
+                    <AlertCircle size={15} />
+                    <span>{errorMsg}</span>
+                  </motion.div>
+                )}
+
+                <motion.button
+                  type="submit"
                   variants={fadeUp}
-                  className="contact-submit-btn-stark uppercase-sm"
-                  disabled={status === 'loading'}
+                  className={`contact-submit-btn-stark uppercase-sm ${status}`}
+                  disabled={status === 'loading' || status === 'success'}
                   data-cursor="SEND"
                 >
                   {status === 'loading' ? (
-                    <>Sending <Loader2 className="animate-spin" size={16} /></>
+                    <><Sending /> <Loader2 className="animate-spin" size={16} /></>
                   ) : status === 'success' ? (
-                    <>Message Sent <CheckCircle2 size={16} /></>
+                    <><span>Message Sent!</span> <CheckCircle2 size={16} /></>
+                  ) : status === 'error' ? (
+                    <><span>Try Again</span> <ArrowRight size={16} /></>
                   ) : (
-                    <>Send Inquiry <ArrowRight size={16} /></>
+                    <><span>Send Message</span> <ArrowRight size={16} /></>
                   )}
                 </motion.button>
               </form>
@@ -146,14 +222,14 @@ export default function Contact() {
 
             {/* Info Side */}
             <div className="contact-info-side">
-              <motion.div 
+              <motion.div
                 className="contact-info-stark"
                 variants={staggerContainer(0.1, 0.4)}
                 initial="initial"
                 whileInView="animate"
                 viewport={{ once: true }}
               >
-                <motion.p className="uppercase-sm contact-info-stark__label" variants={fadeUp}>Contact Details</motion.p>
+                <motion.p className="uppercase-sm contact-info-stark__label" variants={fadeUp}>Direct Channels</motion.p>
                 <div className="contact-details-stark">
                   {contactInfo.map((info) => (
                     <motion.div key={info.label} className="contact-detail-stark" variants={fadeUp}>
@@ -162,10 +238,10 @@ export default function Contact() {
                         <p className="uppercase-sm">{info.label}</p>
                         {info.href ? (
                           <Magnetic strength={0.2}>
-                            <a 
-                              href={info.href} 
-                              target="_blank" 
-                              rel="noopener noreferrer" 
+                            <a
+                              href={info.href}
+                              target="_blank"
+                              rel="noopener noreferrer"
                               className="contact-detail-stark__value"
                               data-cursor="LINK"
                             >
@@ -178,31 +254,29 @@ export default function Contact() {
                       </div>
                     </motion.div>
                   ))}
-                  
-                  {/* Location & Time */}
+
+                  {/* Location */}
                   <motion.div className="contact-detail-stark" variants={fadeUp}>
                     <div className="contact-detail-stark__icon"><MapPin size={18} strokeWidth={1} /></div>
                     <div className="contact-detail-stark__body">
-                       <p className="uppercase-sm">LOCATION</p>
-                       <span className="contact-detail-stark__value">Lahore, Pakistan (GMT+5)</span>
+                      <p className="uppercase-sm">LOCATION</p>
+                      <span className="contact-detail-stark__value">Kasur / Lahore, Pakistan (PKT)</span>
                     </div>
                   </motion.div>
 
+                  {/* Live local time */}
                   <motion.div className="contact-detail-stark" variants={fadeUp}>
                     <div className="contact-detail-stark__icon"><Clock size={18} strokeWidth={1} /></div>
                     <div className="contact-detail-stark__body">
-                       <p className="uppercase-sm">LOCAL TIME</p>
-                       <span className="contact-detail-stark__value font-mono">{pkTime}</span>
+                      <p className="uppercase-sm">LOCAL TIME</p>
+                      <span className="contact-detail-stark__value font-mono">{pkTime}</span>
                     </div>
                   </motion.div>
                 </div>
 
-                <motion.div 
-                  className="contact-availability-stark"
-                  variants={fadeUp}
-                >
+                <motion.div className="contact-availability-stark" variants={fadeUp}>
                   <div className="contact-availability-stark__dot" />
-                  <p className="uppercase-sm">Available for new opportunities</p>
+                  <p className="uppercase-sm">Open to Junior AI/ML &amp; Full-Stack Roles</p>
                 </motion.div>
               </motion.div>
             </div>
@@ -211,4 +285,9 @@ export default function Contact() {
       </section>
     </motion.main>
   )
+}
+
+// Small inline component to avoid the <>Sending</> text issue
+function Sending() {
+  return <span>Sending…</span>
 }

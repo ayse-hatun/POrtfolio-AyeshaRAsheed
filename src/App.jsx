@@ -24,22 +24,22 @@ export default function App() {
             initial={{ scaleY: 0 }}
             animate={{ scaleY: 0 }}
             exit={{ scaleY: 1 }}
-            transition={{ duration: 0.6, ease: [0.76, 0, 0.24, 1] }}
+            transition={{ duration: 0.35, ease: [0.76, 0, 0.24, 1] }}
             style={{ 
               position: 'fixed', 
               top: 0, 
               left: 0, 
               right: 0, 
               bottom: 0, 
-              backgroundColor: '#000', 
+              backgroundColor: 'var(--bg-primary)', 
               zIndex: 9999, 
               transformOrigin: 'bottom' 
             }}
           />
           <motion.div
-            initial={{ opacity: 0, y: 30 }}
+            initial={{ opacity: 0, y: 16 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.4, ease: [0.16, 1, 0.3, 1] }}
+            transition={{ duration: 0.45, delay: 0.1, ease: [0.16, 1, 0.3, 1] }}
           >
             <Routes location={location}>
               <Route path="/"        element={<Home />} />
@@ -55,14 +55,14 @@ export default function App() {
             className="page-wipe"
             initial={{ scaleY: 1 }}
             animate={{ scaleY: 0 }}
-            transition={{ duration: 0.8, ease: [0.76, 0, 0.24, 1], delay: 0.2 }}
+            transition={{ duration: 0.45, ease: [0.76, 0, 0.24, 1], delay: 0.05 }}
             style={{ 
               position: 'fixed', 
               top: 0, 
               left: 0, 
               right: 0, 
               bottom: 0, 
-              backgroundColor: '#000', 
+              backgroundColor: 'var(--bg-primary)', 
               zIndex: 9999, 
               transformOrigin: 'top' 
             }}

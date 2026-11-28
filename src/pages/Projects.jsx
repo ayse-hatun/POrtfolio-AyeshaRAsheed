@@ -1,70 +1,163 @@
 import { useState } from 'react'
+import { useLocation } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
-import { ArrowRight, ExternalLink, X } from 'lucide-react'
+import { ArrowRight, ExternalLink, X, Code, CheckCircle2 } from 'lucide-react'
 import { GithubIcon } from '../components/Icons'
 import { transitionPremium, fadeUp, staggerContainer } from '../utils/motion'
 import './Projects.css'
 
-const categories = ['All', 'Full Stack', 'Frontend', 'Meta Ads', 'Training']
+const categories = ['All', 'AI & LLMs', 'Computer Vision', 'Machine Learning', 'Full Stack']
 
-const projects = [
+// "Full Stack" encompasses projects that have a web/API layer as a primary deliverable
+const FULLSTACK_CATEGORIES = ['AI & LLMs', 'Machine Learning']
+
+// Shared with the home page's featured projects.
+// eslint-disable-next-line react-refresh/only-export-components
+export const projects = [
   {
-    id: 1, category: 'Full Stack',
-    title: 'EduConnect LMS',
-    desc: 'A Learning Management System enabling 5,000+ students to access digital literacy courses online.',
-    longDesc: 'Built a full-stack LMS with real-time progress tracking, video streaming, quiz engine, certificate generation, and an admin dashboard. Implemented JWT auth and role-based access control.',
-    tech: ['React', 'Node.js', 'MongoDB', 'Socket.io', 'JWT'],
-    stats: ['5K+ Students', '200+ Courses', '98% Satisfaction'],
+    id: 1,
+    category: 'AI & LLMs',
+    title: 'SmartHire AI',
+    subtitle: 'AI-Assisted Resume Screening & Evaluation',
+    desc: 'A real recruitment tool that compares candidate resumes against job criteria using three LLM providers with automatic fallback when one goes down.',
+    longDesc: 'Built an end-to-end recruitment platform that parses candidate resumes and performs LLM-driven structured scoring against job requisitions. Integrated Groq, Gemini, and OpenRouter with automatic offline fallback mechanisms. Implemented JWT authentication, bcrypt password hashing, role-based access control, document upload validation, and caching. Tested with 50+ resumes to support human HR decision-making.',
+    tech: ['React', 'Node.js', 'Express', 'MongoDB', 'Groq API', 'Gemini API', 'OpenRouter', 'JWT'],
+    stats: ['50+ Resumes Evaluated', 'Multi-LLM Fallback', 'Role-Based Access'],
+    img: '/assets/project-smartHire.png',
+    liveUrl: 'https://smarthire-rust.vercel.app/',
+    repoUrl: 'https://github.com/ayse-hatun/SmartHire-AI',
+    deployed: true,
   },
   {
-    id: 2, category: 'Meta Ads',
-    title: 'Meta Ads Growth Campaign',
-    desc: 'End-to-end Meta Ads strategy for a retail brand — creative design, audience targeting, and ROI tracking.',
-    longDesc: 'Designed and managed a full-funnel Meta Ads campaign including creative ad sets, A/B testing, custom audience segmentation, retargeting, and weekly performance reporting with ROI dashboards.',
-    tech: ['Meta Ads Manager', 'Canva / Figma', 'Facebook Pixel', 'Google Analytics', 'A/B Testing'],
-    stats: ['3x ROAS', '40% Lower CPL', '150K+ Reach'],
+    id: 2,
+    category: 'AI & LLMs',
+    title: 'Python Buddy',
+    subtitle: 'Gamified Python Learning Platform',
+    desc: 'Interactive Python learning app for beginners with AI tutoring, real-time code debugging, quizzes, and a quest track with XP and badges.',
+    longDesc: 'Designed and deployed an interactive gamified web application for beginner Python students. Integrated Gemini API for conversational AI tutoring, interactive quizzes, automated debugging feedback, and progressive coding challenges with XP, badges, and rewards. Built with Gradio backend and high-performance Vercel frontend.',
+    tech: ['Python', 'Gradio', 'Gemini API', 'JavaScript', 'HTML5/CSS3', 'Vercel'],
+    stats: ['Gamified Quest Track', 'Live AI Debugging', 'Zero-Config Playground'],
+    img: '/assets/project-pythonbuddy.png',
+    liveUrl: 'https://pythonbuddy.vercel.app/',
+    repoUrl: 'https://github.com/ayse-hatun/Python-Buddy',
+    deployed: true,
   },
   {
-    id: 3, category: 'Full Stack',
-    title: 'ShopFlow E-Commerce',
-    desc: 'A production-ready e-commerce platform with Stripe payments, real-time inventory, and seller dashboard.',
-    longDesc: 'Full-stack e-commerce with cart, wishlist, order tracking, Stripe checkout, email notifications, seller dashboard, and inventory management built on Next.js and PostgreSQL.',
-    tech: ['Next.js', 'Stripe', 'PostgreSQL', 'Prisma', 'Tailwind CSS'],
-    stats: ['500+ Products', 'Stripe Integrated', '99.9% Uptime'],
+    id: 3,
+    category: 'Machine Learning',
+    title: 'Nexus IT Support Assistant',
+    subtitle: 'TF-IDF Retrieval Incident Troubleshooting Chatbot',
+    desc: 'Domain-specific IT support bot using hybrid TF-IDF retrieval and cosine similarity with confidence-aware fallback for uncertain tickets.',
+    longDesc: 'Developed a domain-specific IT support troubleshooting bot prototype utilizing hybrid TF-IDF vector retrieval, cosine similarity matching, and confidence thresholds. Provides sub-second resolution suggestions for system administrators and end-users, with seamless fallback for uncertain incident tickets.',
+    tech: ['FastAPI', 'Gradio', 'Python', 'TF-IDF Retrieval', 'Scikit-Learn'],
+    stats: ['Hybrid Vector Match', 'Confidence Thresholding', 'Sub-second Response'],
+    img: '/assets/project-nexus.png',
+    liveUrl: null,
+    repoUrl: 'https://github.com/ayse-hatun/Nexus-IT-Support-Assistant',
+    deployed: false,
   },
   {
-    id: 4, category: 'Frontend',
-    title: 'FinanceFlow Dashboard',
-    desc: 'An interactive data visualization dashboard for personal finance tracking with animated charts.',
-    longDesc: 'Built with React and Recharts — features spending heatmaps, budget alerts, category breakdowns, export to PDF, and full dark/light mode support.',
-    tech: ['React', 'Recharts', 'Tailwind CSS', 'Framer Motion'],
-    stats: ['Real-time Data', '12 Chart Types', 'PWA Ready'],
+    id: 4,
+    category: 'Computer Vision',
+    title: 'Pigment-Vitiligo-ViT',
+    subtitle: 'Vision Transformer Dermatological Study',
+    desc: 'Research pipeline exploring Vision Transformers (ViT & Swin) on dermatological image classification with self-attention map visualization.',
+    longDesc: 'Experimental image classification pipeline investigating transfer learning on Vision Transformers (ViT / Swin) backbones. Analyzed self-attention maps for lesion features and benchmarked performance against standard CNN models. Educational and research-oriented prototype; not clinically validated.',
+    tech: ['PyTorch', 'Vision Transformers (ViT/Swin)', 'Transfer Learning', 'Python', 'OpenCV'],
+    stats: ['Self-Attention Visuals', 'Transfer Learning', 'Research Prototype'],
+    img: '/assets/pigment.png',
+    liveUrl: null,
+    repoUrl: 'https://github.com/ayse-hatun/Pigment-Vitiligo-ViT',
+    deployed: false,
   },
   {
-    id: 5, category: 'Meta Ads',
-    title: 'Lead Generation Campaign',
-    desc: 'Targeted Meta lead-gen campaign for a professional services firm, achieving low cost-per-lead.',
-    longDesc: 'Developed audience personas, designed conversion-focused ad creatives, set up lead forms with CRM integration, and optimized bids weekly. Managed full monthly budget and reported KPIs.',
-    tech: ['Meta Ads Manager', 'Lead Forms', 'CRM Integration', 'Performance Tracking'],
-    stats: ['500+ Leads/Mo', '60% Lower CPL', '4.8/5 Client Rating'],
+    id: 5,
+    category: 'Computer Vision',
+    title: 'LeafCheck',
+    subtitle: 'Plant Crop Health & Leaf Disease Classifier',
+    desc: 'Crop disease detector that classifies plant leaf conditions from field photos using CNN transfer learning, deployed with a Flask inference UI.',
+    longDesc: 'Built an educational crop-disease detector to classify plant leaf diseases from images. Applied transfer learning on deep convolutional backbones with data augmentation and deployed the inference pipeline with a Flask web interface for instantaneous diagnosis.',
+    tech: ['TensorFlow/Keras', 'CNNs', 'Flask', 'OpenCV', 'Python', 'NumPy'],
+    stats: ['Multi-Crop Diagnostic', 'Augmented Pipeline', 'Flask Inference API'],
+    img: '/assets/project-vision.png',
+    liveUrl: null,
+    repoUrl: 'https://github.com/ayse-hatun/LeafCheck',
+    deployed: false,
   },
   {
-    id: 6, category: 'Training',
-    title: 'Digital Skills Academy',
-    desc: 'Developed and delivered a comprehensive digital literacy curriculum for 5,000+ students nationwide.',
-    longDesc: 'Designed 40+ hour curriculum covering internet safety, MS Office, AI tools literacy, basic coding, and professional digital communication. Conducted workshops, assessments, and certification programs.',
-    tech: ['Curriculum Design', 'AI Tools', 'Google Classroom', 'Zoom', 'PowerPoint'],
-    stats: ['5K+ Trained', '20+ Workshops', '92% Pass Rate'],
+    id: 6,
+    category: 'Computer Vision',
+    title: 'Oral Cancer Detector',
+    subtitle: 'Medical Image Classification Prototype',
+    desc: 'CNN pipeline trained on oral lesion images, with sensitivity, specificity, and confusion matrix evaluation to study model reliability.',
+    longDesc: 'Developed a convolutional neural network pipeline trained on medical image categories for oral lesion classification. Conducted rigorous sensitivity, specificity, and confusion matrix evaluations to study model reliability. Experimental and informational prototype only.',
+    tech: ['Python', 'TensorFlow', 'CNN Backbones', 'Scikit-Learn Metrics', 'Flask'],
+    stats: ['Sensitivity/Specificity Analysis', 'Binary & Multi-class', 'Informational Only'],
+    img: '/assets/project-vision-oralCancer.png',
+    liveUrl: null,
+    repoUrl: 'https://github.com/ayse-hatun/Oral-Cancer-Detector',
+    deployed: false,
+  },
+  {
+    id: 7,
+    category: 'Machine Learning',
+    title: 'Customer Intelligence & MallIQ',
+    subtitle: 'Clustering & Predictive Behavior Analytics',
+    desc: 'Customer segmentation and purchase prediction using DBSCAN clustering and Random Forest, wrapped in a Flask exploration dashboard.',
+    longDesc: 'End-to-end data science and clustering application analyzing multi-dimensional customer behavioral data. Implemented DBSCAN for outlier-resistant customer segmentation and Random Forest models to predict purchase potential, wrapped in an interactive Flask exploration dashboard.',
+    tech: ['Python', 'Scikit-Learn', 'DBSCAN', 'Random Forest', 'Pandas', 'Flask'],
+    stats: ['Outlier-Resistant DBSCAN', 'Random Forest Predictor', 'Flask Dashboard'],
+    img: '/assets/project-customerIQ.png',
+    liveUrl: null,
+    repoUrl: 'https://github.com/ayse-hatun/Customer-Intelligence-MallIQ',
+    deployed: false,
+  },
+  {
+    id: 8,
+    category: 'Machine Learning',
+    title: 'MallIQ Footfall Analysis',
+    subtitle: 'Retail Footfall & Trajectory Clustering',
+    desc: 'Spatial analytics model identifying high-density shopping corridors and basket trends from retail foot-traffic data.',
+    longDesc: 'Applied clustering algorithms and statistical modeling to retail foot-traffic patterns, helping identify high-density shopping corridors and basket size trends with rich exploratory data visualizations.',
+    tech: ['Python', 'Pandas', 'NumPy', 'Scikit-Learn', 'Matplotlib', 'Seaborn'],
+    stats: ['Corridor Density Mapping', 'Clustering Insights', 'Exploratory EDA'],
+    img: '/assets/project-MIIQ.png',
+    liveUrl: null,
+    repoUrl: 'https://github.com/ayse-hatun/MallIQ-Analytics',
+    deployed: false,
+  },
+  {
+    id: 9,
+    category: 'Machine Learning',
+    title: 'Air Quality & ThyroSense',
+    subtitle: 'AdaBoost Classifier & OCR Lab Workflow',
+    desc: 'Real-time air quality predictor via AdaBoost with adjustable input sliders, plus an OCR-assisted thyroid lab-report extraction pipeline.',
+    longDesc: 'Engineered an AdaBoost classification system with user-adjustable environmental inputs via Flask. Also developed ThyroSense — a workflow prototype incorporating OCR data entry from medical lab sheets with human review safeguards.',
+    tech: ['Python', 'AdaBoost', 'Flask', 'Tesseract OCR', 'Scikit-Learn'],
+    stats: ['Adjustable Input Sliders', 'OCR Lab Data Extraction', 'AdaBoost Ensembles'],
+    img: '/assets/thyrosense.png',
+    liveUrl: null,
+    repoUrl: 'https://github.com/ayse-hatun/ThyroSense-AirQuality',
+    deployed: false,
   },
 ]
 
 export default function Projects() {
-  const [active, setActive]   = useState('All')
-  const [selected, setSelected] = useState(null)
+  const location = useLocation()
+  return <ProjectsPage key={location.key} location={location} />
+}
+
+function ProjectsPage({ location }) {
+  const [active, setActive]     = useState('All')
+  const [selected, setSelected] = useState(() =>
+    projects.find(project => project.id === location.state?.openProjectId) ?? null
+  )
 
   const filtered = active === 'All'
     ? projects
-    : projects.filter(p => p.category === active)
+    : active === 'Full Stack'
+      ? projects.filter(p => FULLSTACK_CATEGORIES.includes(p.category) && p.deployed)
+      : projects.filter(p => p.category === active)
 
   return (
     <motion.main
@@ -77,8 +170,11 @@ export default function Projects() {
       <section className="section projects-header">
         <div className="container">
           <motion.div className="section-header" variants={fadeUp}>
-            <p className="uppercase-sm">Selected Cases / —</p>
-            <h1 className="section-title-large">Portfolio</h1>
+            <p className="uppercase-sm">Selected Work &amp; Research / —</p>
+            <h1 className="section-title-large">Projects</h1>
+            <p className="projects-subtitle">
+              Applied AI systems, machine learning prototypes, computer vision experiments, and full-stack web applications.
+            </p>
           </motion.div>
 
           <motion.div 
@@ -122,23 +218,45 @@ export default function Projects() {
                   exit={{ opacity: 0, scale: 0.9, transition: { duration: 0.2 } }}
                   className="project-card-stark"
                   onClick={() => setSelected(p)}
-                  data-cursor="CASE"
+                  data-cursor="VIEW"
                 >
-                  <motion.div 
-                    className="project-card-stark__image"
-                    whileHover={{ scale: 1.05 }}
-                    transition={transitionPremium}
-                  >
-                    <span>ITEM 0{p.id}</span>
-                  </motion.div>
+                  <div className="project-card-stark__image-wrapper">
+                    <motion.img 
+                      src={p.img} 
+                      alt={p.title} 
+                      className="project-card-stark__img"
+                      whileHover={{ scale: 1.04 }}
+                      transition={transitionPremium}
+                      onError={(e) => {
+                        e.target.style.display = 'none'
+                      }}
+                    />
+                    <div className="project-card-stark__badge-row">
+                      <span className="project-status-tag uppercase-sm">
+                        {p.deployed ? '🟢 Deployed' : '📂 GitHub Repo'}
+                      </span>
+                    </div>
+                  </div>
+
                   <div className="project-card-stark__body">
                     <div className="project-card-stark__meta uppercase-sm">
-                      {p.category}
+                      <span>{p.category}</span>
+                      <span className="dot-divider">•</span>
+                      <span>{p.deployed ? 'Live App' : 'Codebase'}</span>
                     </div>
+
                     <h3 className="project-card-stark__title">{p.title}</h3>
                     <p className="project-card-stark__desc">{p.desc}</p>
+
+                    <div className="project-card-stark__tech-pills">
+                      {p.tech.slice(0, 3).map(t => (
+                        <span key={t} className="tech-pill-micro">{t}</span>
+                      ))}
+                      {p.tech.length > 3 && <span className="tech-pill-micro">+{p.tech.length - 3}</span>}
+                    </div>
+
                     <div className="project-card-stark__footer">
-                      <span className="uppercase-sm">Explore Case Study</span>
+                      <span className="uppercase-sm">Explore Details</span>
                       <ArrowRight size={16} />
                     </div>
                   </div>
@@ -167,34 +285,71 @@ export default function Projects() {
               transition={transitionPremium}
               onClick={e => e.stopPropagation()}
             >
-              <button className="modal-stark__close" onClick={() => setSelected(null)}>
+              <button className="modal-stark__close" onClick={() => setSelected(null)} aria-label="Close modal">
                 <X size={24} strokeWidth={1} />
               </button>
 
               <div className="modal-stark__content">
-                <p className="uppercase-sm modal-stark__cat">{selected.category}</p>
+                <div className="modal-stark__header-banner">
+                  <img src={selected.img} alt={selected.title} className="modal-stark__banner-img" />
+                </div>
+
+                <div className="modal-stark__info-tags">
+                  <span className="uppercase-sm modal-stark__cat">{selected.category}</span>
+                  <span className="uppercase-sm modal-stark__status">
+                    {selected.deployed ? '🟢 Live Production' : '📂 Open Source / Research Prototype'}
+                  </span>
+                </div>
+
                 <h2 className="modal-stark__title">{selected.title}</h2>
+                <p className="modal-stark__subtitle">{selected.subtitle}</p>
+                
                 <div className="modal-stark__divider" />
                 
                 <p className="modal-stark__desc">{selected.longDesc}</p>
 
                 <div className="modal-stark__section">
-                  <p className="uppercase-sm modal-stark__label">Tech Stack</p>
+                  <p className="uppercase-sm modal-stark__label">Key Highlights</p>
                   <ul className="modal-stark__list">
-                    {selected.tech.map(t => <li key={t} className="uppercase-sm">{t}</li>)}
+                    {selected.stats.map(s => (
+                      <li key={s} className="uppercase-sm">
+                        <CheckCircle2 size={14} className="list-check-icon" />
+                        <span>{s}</span>
+                      </li>
+                    ))}
                   </ul>
                 </div>
 
                 <div className="modal-stark__section">
-                  <p className="uppercase-sm modal-stark__label">Performance</p>
-                  <ul className="modal-stark__list">
-                    {selected.stats.map(s => <li key={s} className="uppercase-sm">{s}</li>)}
-                  </ul>
+                  <p className="uppercase-sm modal-stark__label">Technologies &amp; Architecture</p>
+                  <div className="modal-stark__tech-wrap">
+                    {selected.tech.map(t => (
+                      <span key={t} className="tech-pill">{t}</span>
+                    ))}
+                  </div>
                 </div>
 
+                {/* Direct Action Buttons - Always include GitHub Repo link! */}
                 <div className="modal-stark__actions">
-                  <a href="#" className="btn-link uppercase-sm">Live Demo <ExternalLink size={14} /></a>
-                  <a href="#" className="btn-link uppercase-sm">GitHub Repo <GithubIcon size={14} /></a>
+                  {selected.deployed && selected.liveUrl && (
+                    <a 
+                      href={selected.liveUrl} 
+                      target="_blank" 
+                      rel="noopener noreferrer" 
+                      className="btn-primary uppercase-sm"
+                    >
+                      Live Demo <ExternalLink size={15} />
+                    </a>
+                  )}
+
+                  <a 
+                    href={selected.repoUrl} 
+                    target="_blank" 
+                    rel="noopener noreferrer" 
+                    className="btn-link uppercase-sm"
+                  >
+                    GitHub Repo <GithubIcon size={15} />
+                  </a>
                 </div>
               </div>
             </motion.div>

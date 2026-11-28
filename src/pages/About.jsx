@@ -1,57 +1,103 @@
 import { motion } from 'framer-motion'
 import { 
-  Rocket, 
+  Brain, 
   Briefcase, 
   GraduationCap, 
-  Zap, 
+  Cpu, 
   Star, 
-  Code, 
-  Settings, 
-  Cloud, 
+  Code2, 
+  Layers, 
+  Database, 
   Coffee, 
-  Moon, 
+  Sparkles, 
   BookOpen, 
-  Globe 
+  Globe,
+  Bot
 } from 'lucide-react'
 import { transitionPremium, fadeUp, staggerContainer } from '../utils/motion'
 import './About.css'
 
 const timeline = [
-  { year: '2021', title: 'STARTED CODING JOURNEY', desc: 'Discovered my passion for web development through self-learning, building my first projects with HTML, CSS, and JavaScript.', icon: <Rocket size={20} strokeWidth={1} /> },
-  { year: '2022', title: 'FIRST FREELANCE CLIENT', desc: 'Delivered a full-stack web application for my first client, earning hands-on production experience with React and Node.js.', icon: <Briefcase size={20} strokeWidth={1} /> },
-  { year: '2023', title: 'DIGITAL LITERACY TRAINER', desc: 'Joined a national initiative to design and deliver digital literacy curricula, training 5,000+ students in digital skills and AI tools.', icon: <GraduationCap size={20} strokeWidth={1} /> },
-  { year: '2024', title: 'META ADS EXPERT', desc: 'Specialized in Meta Ads campaign strategy & management — driving ROI through creative ad design, audience targeting, and performance analytics.', icon: <Zap size={20} strokeWidth={1} /> },
-  { year: '2025', title: 'OPEN FOR OPPORTUNITIES', desc: 'Seeking impactful roles combining full-stack development, digital marketing expertise, and a passion for AI-driven innovation.', icon: <Star size={20} strokeWidth={1} /> },
+  { 
+    year: '2022–2026', 
+    title: 'BS COMPUTER SCIENCE (CGPA 3.58)', 
+    desc: 'Government College University Faisalabad (GCUF). Focused on core computing, algorithm design, data structures, and practical machine learning research.', 
+    icon: <GraduationCap size={20} strokeWidth={1} /> 
+  },
+  { 
+    year: 'Jan 2025–Present', 
+    title: 'IT INSTRUCTOR — AKHUWAT FOUNDATION', 
+    desc: 'Mustafabad, Kasur, Pakistan. Trained 273+ learners in digital literacy, computer fundamentals, productivity tools, and practical AI prompting. Maintained a 100% course completion rate.', 
+    icon: <Briefcase size={20} strokeWidth={1} /> 
+  },
+  { 
+    year: '2026', 
+    title: 'AI/ML INDUSTRIAL TRAINING — NETSOL / NIAI × NAVTTC', 
+    desc: 'Completed 3-month hands-on industrial training. Built air-quality prediction models, thyroid inference pipelines, clustering evaluations, and Flask deployments.', 
+    icon: <Cpu size={20} strokeWidth={1} /> 
+  },
+  { 
+    year: '2025–2026', 
+    title: 'AI/LLM & FULL-STACK SYSTEMS SHIPPED', 
+    desc: 'Engineered and launched SmartHire AI (multi-LLM resume screener), Python Buddy (gamified Python learning platform on Vercel), and Vision Transformer experiments.', 
+    icon: <Star size={20} strokeWidth={1} /> 
+  },
 ]
 
 const skillCategories = [
   {
-    title: 'FRONTEND',
-    icon: <Code size={24} strokeWidth={1} />,
-    skills: ['React.js / Next.js', 'HTML5 / CSS3', 'Tailwind CSS', 'Framer Motion', 'JavaScript (ES6+)']
+    title: 'PROGRAMMING & DATA',
+    icon: <Code2 size={24} strokeWidth={1} />,
+    skills: ['Python', 'JavaScript (ES6+)', 'TypeScript', 'Pandas', 'NumPy', 'Data Cleaning & EDA']
   },
   {
-    title: 'BACKEND',
-    icon: <Settings size={24} strokeWidth={1} />,
-    skills: ['Node.js / Express.js', 'Python / FastAPI', 'REST APIs', 'GraphQL']
+    title: 'MACHINE LEARNING',
+    icon: <Cpu size={24} strokeWidth={1} />,
+    skills: ['Scikit-learn', 'Random Forest', 'AdaBoost', 'K-Means', 'DBSCAN', 'Model Evaluation Metrics']
   },
   {
-    title: 'DATABASE & CLOUD',
-    icon: <Cloud size={24} strokeWidth={1} />,
-    skills: ['MongoDB', 'MySQL / Firebase', 'AWS', 'Vercel Deployment']
+    title: 'DEEP LEARNING & VISION',
+    icon: <Brain size={24} strokeWidth={1} />,
+    skills: ['TensorFlow / Keras', 'CNN Architectures', 'Transfer Learning', 'Vision Transformers (ViT/Swin)', 'OpenCV']
   },
   {
-    title: 'DIGITAL MARKETING',
-    icon: <Globe size={24} strokeWidth={1} />,
-    skills: ['Meta Ads Strategy', 'Ad Creative Design', 'Audience Targeting', 'ROI Optimization', 'Performance Analytics']
+    title: 'AI & LLM INTEGRATION',
+    icon: <Bot size={24} strokeWidth={1} />,
+    skills: ['Gemini API', 'Groq API', 'OpenRouter', 'Structured Outputs', 'Prompt Design', 'TF-IDF Retrieval']
+  },
+  {
+    title: 'WEB & BACKEND APIS',
+    icon: <Layers size={24} strokeWidth={1} />,
+    skills: ['React.js / Vite', 'Node.js / Express', 'FastAPI', 'Flask', 'Gradio', 'REST APIs', 'JWT & Bcrypt']
+  },
+  {
+    title: 'DATABASE & DEPLOYMENT',
+    icon: <Database size={24} strokeWidth={1} />,
+    skills: ['MongoDB', 'PostgreSQL / Supabase', 'Git & GitHub', 'Vercel Deployment', 'Railway']
   },
 ]
 
 const funFacts = [
-  { icon: <Coffee size={32} strokeWidth={1} />, title: 'CHAI POWERED', desc: 'Fueled by endless cups of chai — my best ideas come mid-sip.' },
-  { icon: <Moon size={32} strokeWidth={1} />, title: 'NIGHT OWL', desc: 'My sharpest code and campaigns get crafted after midnight.' },
-  { icon: <BookOpen size={32} strokeWidth={1} />, title: 'ALWAYS LEARNING', desc: 'Currently deep-diving into AI tools, automation, and generative design.' },
-  { icon: <Globe size={32} strokeWidth={1} />, title: 'TRAINER AT HEART', desc: 'Passionate about simplifying complex tech — trained 5,000+ students and counting.' },
+  {
+    icon: <Coffee size={32} strokeWidth={1} />,
+    title: 'Chai Powered',
+    desc: 'Every debugging session that ended in a breakthrough happened over chai. No coincidence.',
+  },
+  {
+    icon: <Brain size={32} strokeWidth={1} />,
+    title: 'Benchmarks Obsessed',
+    desc: 'I don\'t just pick a model — I compare it. ViT vs CNN, Random Forest vs AdaBoost: I want to know why one beats the other.',
+  },
+  {
+    icon: <BookOpen size={32} strokeWidth={1} />,
+    title: 'I Teach What I Build',
+    desc: 'My 273 students at Akhuwat IT Center learned using real tools, not slides. When something ships, I explain how it works.',
+  },
+  {
+    icon: <Globe size={32} strokeWidth={1} />,
+    title: 'Purpose-Driven Projects',
+    desc: 'Every project targets a real problem: hiring bias, medical imaging gaps, farming blindspots. I don\'t build toy apps.',
+  },
 ]
 
 export default function About() {
@@ -71,7 +117,7 @@ export default function About() {
               variants={fadeUp}
               transition={{ delay: 0.2 }}
             >
-              (ABOUT AYESHA)<br />VERSION 2.0
+              (ABOUT AYESHA)<br />ENGINEERING &amp; AI
             </motion.div>
             <motion.div 
               className="about-hero__content"
@@ -79,10 +125,13 @@ export default function About() {
               transition={{ delay: 0.4 }}
             >
               <h1 className="about-hero__title">
-                Meta Ads Expert, Full-Stack Developer &amp; Digital Literacy Trainer
+                AI/ML &amp; Full-Stack Engineer, Digital Skills Instructor
               </h1>
               <p className="about-hero__desc">
-                I'm <strong>Ayesha Rasheed Khan</strong> — a dynamic professional combining expertise in Meta Ads campaign strategy, full-stack web development (MERN &amp; beyond), and AI-powered digital literacy training. I turn ideas into measurable results — whether through high-ROI ad campaigns, scalable web apps, or empowering students with cutting-edge digital skills.
+                I'm <strong>Ayesha Rasheed</strong> — a Computer Science graduate (GCUF, CGPA 3.58) with hands-on experience building Python-based machine-learning prototypes, AI/LLM-enabled web applications, computer-vision experiments, and scalable web interfaces.
+              </p>
+              <p className="about-hero__desc" style={{ marginTop: '1rem' }}>
+                Alongside building software like <em>SmartHire AI</em> and <em>Python Buddy</em>, I serve as an IT Instructor at the Akhuwat Foundation IT Center, where I have guided 273+ learners in digital literacy, computer fundamentals, and practical AI productivity tools.
               </p>
             </motion.div>
             <motion.div 
@@ -90,7 +139,7 @@ export default function About() {
               variants={fadeUp}
               transition={{ delay: 0.6 }}
             >
-              LOCATED IN<br />LAHORE, PK
+              LOCATED IN<br />KASUR / LAHORE, PK
             </motion.div>
           </div>
         </div>
@@ -106,14 +155,14 @@ export default function About() {
       >
         <div className="container">
           <div className="section-header">
-            <motion.p variants={fadeUp} className="uppercase-sm">01. Timeline</motion.p>
-            <motion.h2 variants={fadeUp} className="section-title-large">My Journey</motion.h2>
+            <motion.p variants={fadeUp} className="uppercase-sm">01. Track Record</motion.p>
+            <motion.h2 variants={fadeUp} className="section-title-large">Experience &amp; Education</motion.h2>
           </div>
 
           <div className="timeline">
-            {timeline.map((item, i) => (
+            {timeline.map((item) => (
               <motion.div
-                key={item.year}
+                key={item.title}
                 className="timeline-item"
                 variants={{
                   initial: { opacity: 0, x: -20 },
@@ -121,7 +170,7 @@ export default function About() {
                 }}
               >
                 <div className="timeline-item__meta uppercase-sm">
-                   {item.year} / —
+                   {item.year}
                 </div>
                 <div className="timeline-item__content">
                   <div className="timeline-item__header">
@@ -146,12 +195,12 @@ export default function About() {
       >
         <div className="container">
           <div className="section-header">
-            <motion.p variants={fadeUp} className="uppercase-sm">02. Expertise</motion.p>
-            <h2 className="section-title-large">Skills & Expertise</h2>
+            <motion.p variants={fadeUp} className="uppercase-sm">02. Technical Toolkit</motion.p>
+            <h2 className="section-title-large">Skills &amp; Technologies</h2>
           </div>
 
           <div className="skills-grid-stark">
-            {skillCategories.map((cat, ci) => (
+            {skillCategories.map((cat) => (
               <motion.div
                 key={cat.title}
                 className="skill-card-stark"
@@ -161,7 +210,7 @@ export default function About() {
                 <h3 className="skill-card-stark__title">{cat.title}</h3>
                 <ul className="skill-card-stark__list">
                   {cat.skills.map(skill => (
-                    <li key={skill} className="uppercase-sm">{skill}</li>
+                    <li key={skill}>{skill}</li>
                   ))}
                 </ul>
               </motion.div>
@@ -180,7 +229,7 @@ export default function About() {
       >
         <div className="container">
           <div className="facts-grid-stark">
-            {funFacts.map((f, i) => (
+            {funFacts.map((f) => (
               <motion.div
                 key={f.title}
                 className="fact-card-stark"

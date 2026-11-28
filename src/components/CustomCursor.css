@@ -35,8 +35,8 @@
 
 /* On hoverable buttons/links that are black, the white cursor dot will show through */
 
-@media (max-width: 768px) {
+@media (max-width: 768px), (pointer: coarse), (prefers-reduced-motion: reduce) {
   .custom-cursor {
-    display: none;
+    display: none !important;
   }
 }

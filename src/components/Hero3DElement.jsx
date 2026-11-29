@@ -167,7 +167,7 @@ export default function Hero3DElement() {
           {/* Bottom Depth Status Bar */}
           <div className="hero-3d-status-bar" style={{ transform: 'translateZ(45px)' }}>
             <span className="status-indicator" />
-            <span className="uppercase-sm font-mono">Available for AI/ML &amp; Dev Roles</span>
+            <span className="uppercase-sm font-mono">Available for AI Engineer, ML Engineer &amp; Full-Stack Roles</span>
           </div>
         </div>
       </motion.div>

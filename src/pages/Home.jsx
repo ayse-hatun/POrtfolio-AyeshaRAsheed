@@ -1,4 +1,4 @@
-import { useState } from 'react'
+﻿import { useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { Link, useNavigate } from 'react-router-dom'
 import Elias from '../components/ui/elias-author-hero'
@@ -67,7 +67,7 @@ export default function Home() {
       {/* ── HERO (Elias-style animated hero) ── */}
       <Elias
         navigate={navigate}
-        status={{ label: 'Open to work', detail: 'AI/ML & Full-Stack' }}
+        status={{ label: 'Open to work', detail: 'AI Engineer · ML Engineer · Full-Stack' }}
         name={{ first: 'Ayesha', last: 'Rasheed' }}
         intro={{
           roles: ['AI/ML', 'Full-Stack', 'Instructor'],
@@ -89,7 +89,7 @@ export default function Home() {
             'I build AI features that keep working when an API goes down.',
             'I have taught 273 learners to use the tech I ship.',
             'I compare models properly: ViT against CNN, with numbers.',
-            'I am looking for my first Junior AI/ML role. Let’s talk.',
+            'I am looking for AI Engineer, ML Engineer, or Full-Stack roles. Let’s talk.',
           ],
           counter: 'Note',
         }}

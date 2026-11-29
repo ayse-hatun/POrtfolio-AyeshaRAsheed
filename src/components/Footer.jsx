@@ -20,7 +20,7 @@ export default function Footer() {
         <div className="footer__top">
           <div className="footer__brand">
             <h2 className="footer__name">Ayesha Rasheed</h2>
-            <p className="uppercase-sm">AI/ML &amp; Full-Stack Engineer · Akhuwat Foundation IT Instructor</p>
+            <p className="uppercase-sm">AI Engineer · ML Engineer · Full-Stack · Akhuwat Foundation IT Instructor</p>
           </div>
           
           <div className="footer__social-links">

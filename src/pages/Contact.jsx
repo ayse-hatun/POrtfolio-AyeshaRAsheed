@@ -106,7 +106,7 @@ export default function Contact() {
             <p className="uppercase-sm">Let's Connect / —</p>
             <h1 className="section-title-large">Get In Touch</h1>
             <p className="contact-subtitle">
-              I'm actively looking for Junior AI/ML and Full-Stack Engineering roles.
+              I'm actively looking for AI Engineer, ML Engineer, or Full-Stack roles.
               If you have a project, opportunity, or just want to talk tech — I'd love to hear from you.
             </p>
           </motion.div>
@@ -276,7 +276,7 @@ export default function Contact() {
 
                 <motion.div className="contact-availability-stark" variants={fadeUp}>
                   <div className="contact-availability-stark__dot" />
-                  <p className="uppercase-sm">Open to Junior AI/ML &amp; Full-Stack Roles</p>
+                  <p className="uppercase-sm">Open to AI Engineer, ML Engineer &amp; Full-Stack Roles</p>
                 </motion.div>
               </motion.div>
             </div>

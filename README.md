@@ -16,7 +16,8 @@ An interactive portfolio showcasing applied AI, machine learning, computer visio
 
 <br />
 
-[![Portfolio preview](public/assets/og-image.png)](https://portfolio-ayesha-rasheed.vercel.app)
+<img width="953" height="436" alt="image" src="https://github.com/user-attachments/assets/58c01a01-9a8b-483a-857f-8a7bca99cb34" />
+
 
 </div>
 
@@ -25,6 +26,7 @@ An interactive portfolio showcasing applied AI, machine learning, computer visio
 ## About
 
 This portfolio brings together Ayesha's engineering work, experience, and selected projects in one responsive, motion-rich website. It is built with React and Vite, with dedicated pages for the portfolio, background, projects, and contact.
+
 
 ## Highlights
 

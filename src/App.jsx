@@ -1,5 +1,8 @@
+import { useEffect, useRef } from 'react'
 import { Routes, Route, useLocation } from 'react-router-dom'
 import { AnimatePresence, motion, MotionConfig } from 'framer-motion'
+import LocomotiveScroll from 'locomotive-scroll'
+import 'locomotive-scroll/dist/locomotive-scroll.css'
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
 import CustomCursor from './components/CustomCursor'
@@ -10,6 +13,45 @@ import Contact from './pages/Contact'
 
 export default function App() {
   const location = useLocation()
+  const locomotiveScrollRef = useRef(null)
+
+  useEffect(() => {
+    // Check if user prefers reduced motion
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    if (prefersReducedMotion) return
+
+    locomotiveScrollRef.current = new LocomotiveScroll({
+      lenisOptions: {
+        wrapper: window,
+        content: document.documentElement,
+        lerp: 0.1,
+        duration: 1.2,
+        orientation: 'vertical',
+        gestureOrientation: 'vertical',
+        smoothWheel: true,
+        smoothTouch: false,
+        wheelMultiplier: 1,
+        touchMultiplier: 2,
+        normalizeWheel: true,
+      },
+    })
+
+    return () => {
+      if (locomotiveScrollRef.current) {
+        locomotiveScrollRef.current.destroy()
+        locomotiveScrollRef.current = null
+      }
+    }
+  }, [])
+
+  // Scroll to top on route change
+  useEffect(() => {
+    if (locomotiveScrollRef.current) {
+      locomotiveScrollRef.current.scrollTo(0, { immediate: true })
+    } else {
+      window.scrollTo(0, 0)
+    }
+  }, [location.pathname])
 
   return (
     <MotionConfig reducedMotion="user">

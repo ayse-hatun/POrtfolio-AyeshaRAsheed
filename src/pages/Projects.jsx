@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useState, useEffect, useRef } from 'react'
 import { useLocation } from 'react-router-dom'
 import { motion, AnimatePresence } from 'framer-motion'
 import { ArrowRight, ExternalLink, X, Code, CheckCircle2 } from 'lucide-react'
@@ -180,6 +180,69 @@ function ProjectsPage({ location }) {
   const [selected, setSelected] = useState(() =>
     projects.find(project => project.id === location.state?.openProjectId) ?? null
   )
+  const closeButtonRef = useRef(null)
+  const modalRef = useRef(null)
+  const triggerRef = useRef(null)
+
+  const handleOpenModal = (project, element) => {
+    triggerRef.current = element
+    setSelected(project)
+  }
+
+  // Manage Escape key, Tab trap, and body scroll lock when modal is open
+  useEffect(() => {
+    if (!selected) return
+
+    // Notify smooth scrolling to pause outside scroll
+    window.dispatchEvent(new CustomEvent('locomotive-scroll:stop'))
+    document.body.style.overflow = 'hidden'
+
+    // Focus close button on open
+    const timer = setTimeout(() => {
+      closeButtonRef.current?.focus()
+    }, 50)
+
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') {
+        setSelected(null)
+        return
+      }
+
+      if (e.key === 'Tab' && modalRef.current) {
+        const focusableElements = modalRef.current.querySelectorAll(
+          'a[href], button:not([disabled]), textarea, input, select, [tabindex]:not([tabindex="-1"])'
+        )
+        if (focusableElements.length === 0) return
+
+        const firstElement = focusableElements[0]
+        const lastElement = focusableElements[focusableElements.length - 1]
+
+        if (e.shiftKey) {
+          if (document.activeElement === firstElement) {
+            e.preventDefault()
+            lastElement.focus()
+          }
+        } else {
+          if (document.activeElement === lastElement) {
+            e.preventDefault()
+            firstElement.focus()
+          }
+        }
+      }
+    }
+    window.addEventListener('keydown', handleKeyDown)
+
+    return () => {
+      clearTimeout(timer)
+      window.removeEventListener('keydown', handleKeyDown)
+      document.body.style.overflow = ''
+      window.dispatchEvent(new CustomEvent('locomotive-scroll:start'))
+      // Return focus to triggering card
+      if (triggerRef.current) {
+        triggerRef.current.focus()
+      }
+    }
+  }, [selected])
 
   const filtered = active === 'All'
     ? projects
@@ -245,11 +308,11 @@ function ProjectsPage({ location }) {
                   animate="animate"
                   exit={{ opacity: 0, scale: 0.9, transition: { duration: 0.2 } }}
                   className="project-card-stark"
-                  onClick={() => setSelected(p)}
+                  onClick={(e) => handleOpenModal(p, e.currentTarget)}
                   role="button"
                   tabIndex={0}
                   aria-label={`View details for ${p.title}`}
-                  onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && setSelected(p)}
+                  onKeyDown={(e) => (e.key === 'Enter' || e.key === ' ') && handleOpenModal(p, e.currentTarget)}
                   data-cursor="VIEW"
                 >
                   <div className="project-card-stark__image-wrapper">
@@ -317,6 +380,7 @@ function ProjectsPage({ location }) {
             onClick={() => setSelected(null)}
           >
             <motion.div
+              ref={modalRef}
               className="modal-stark"
               initial={{ x: '100%' }}
               animate={{ x: 0 }}
@@ -327,7 +391,12 @@ function ProjectsPage({ location }) {
               aria-modal="true"
               aria-label={`${selected.title} project details`}
             >
-              <button className="modal-stark__close" onClick={() => setSelected(null)} aria-label="Close project details">
+              <button 
+                ref={closeButtonRef}
+                className="modal-stark__close" 
+                onClick={() => setSelected(null)} 
+                aria-label="Close project details"
+              >
                 <X size={24} strokeWidth={1} />
               </button>
 

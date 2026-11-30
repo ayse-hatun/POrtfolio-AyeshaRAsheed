@@ -39,19 +39,22 @@ function NavbarContent() {
       <div className="navbar__container">
         {/* Mobile Header */}
         <div className="navbar__mobile-header">
-           <NavLink to="/" className="navbar__mobile-logo" aria-label="Ayesha Rasheed home">
+           <NavLink to="/" className="navbar__mobile-logo" aria-label="Ayesha Rasheed home" onClick={() => setMenuOpen(false)}>
              <motion.div whileHover={{ rotate: 180 }} transition={transitionSpring}>
                <Asterisk size={24} strokeWidth={1} />
              </motion.div>
            </NavLink>
-           <button 
-             className="navbar__toggle" 
-             onClick={() => setMenuOpen(!menuOpen)}
-             aria-label={menuOpen ? "Close menu" : "Open menu"}
-             aria-expanded={menuOpen}
-           >
-             {menuOpen ? <X size={24} strokeWidth={1.5} /> : <Menu size={24} strokeWidth={1.5} />}
-           </button>
+           <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem' }}>
+             <ThemeToggle />
+             <button 
+               className="navbar__toggle" 
+               onClick={() => setMenuOpen(!menuOpen)}
+               aria-label={menuOpen ? "Close menu" : "Open menu"}
+               aria-expanded={menuOpen}
+             >
+               {menuOpen ? <X size={24} strokeWidth={1.5} /> : <Menu size={24} strokeWidth={1.5} />}
+             </button>
+           </div>
         </div>
 
         <div className="navbar__desktop">
@@ -138,7 +141,11 @@ function NavbarContent() {
                   exit="exit"
                   transition={{ delay: i * 0.1 }}
                 >
-                  <NavLink to={link.to} className="navbar__drawer-link">
+                  <NavLink 
+                    to={link.to} 
+                    className="navbar__drawer-link"
+                    onClick={() => setMenuOpen(false)}
+                  >
                     {link.label}
                   </NavLink>
                 </motion.div>

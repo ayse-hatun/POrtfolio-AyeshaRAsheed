@@ -36,7 +36,23 @@ export default function App() {
       },
     })
 
+    const handleStop = () => {
+      if (locomotiveScrollRef.current?.lenisInstance) {
+        locomotiveScrollRef.current.lenisInstance.stop()
+      }
+    }
+    const handleStart = () => {
+      if (locomotiveScrollRef.current?.lenisInstance) {
+        locomotiveScrollRef.current.lenisInstance.start()
+      }
+    }
+
+    window.addEventListener('locomotive-scroll:stop', handleStop)
+    window.addEventListener('locomotive-scroll:start', handleStart)
+
     return () => {
+      window.removeEventListener('locomotive-scroll:stop', handleStop)
+      window.removeEventListener('locomotive-scroll:start', handleStart)
       if (locomotiveScrollRef.current) {
         locomotiveScrollRef.current.destroy()
         locomotiveScrollRef.current = null
@@ -44,8 +60,16 @@ export default function App() {
     }
   }, [])
 
-  // Scroll to top on route change
+  // Scroll to top and update document title on route change
   useEffect(() => {
+    const titles = {
+      '/': 'Ayesha Rasheed — Applied AI & Full-Stack Engineer',
+      '/projects': 'Projects — Ayesha Rasheed',
+      '/about': 'About — Ayesha Rasheed',
+      '/contact': 'Contact — Ayesha Rasheed',
+    }
+    document.title = titles[location.pathname] || 'Ayesha Rasheed — Applied AI & Full-Stack Engineer'
+
     if (locomotiveScrollRef.current) {
       locomotiveScrollRef.current.scrollTo(0, { immediate: true })
     } else {

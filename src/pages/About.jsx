@@ -20,8 +20,8 @@ import './About.css'
 const timeline = [
   { 
     year: '2022–2026', 
-    title: 'BS COMPUTER SCIENCE (CGPA 3.58)', 
-    desc: 'Government College University Faisalabad (GCUF). Focused on core computing, algorithm design, data structures, and practical machine learning research.', 
+    title: 'BS COMPUTER SCIENCE — 1ST POSITION HOLDER & GOLD MEDALIST (CGPA 3.59/4.00)', 
+    desc: 'Government College University Faisalabad (GCUF). Graduated 1st in batch as Gold Medalist with a 3.59/4.00 CGPA, focusing on core computing, algorithm design, data structures, and practical machine learning.', 
     icon: <GraduationCap size={20} strokeWidth={1} /> 
   },
   { 
@@ -38,8 +38,8 @@ const timeline = [
   },
   { 
     year: '2025–2026', 
-    title: 'AI/LLM & FULL-STACK SYSTEMS SHIPPED', 
-    desc: 'Engineered and launched SmartHire AI (multi-LLM resume screener), Python Buddy (gamified Python learning platform on Vercel), and Vision Transformer experiments.', 
+    title: 'AI/LLM & FULL-STACK PROJECTS', 
+    desc: 'Built and deployed SmartHire AI (multi-LLM resume screening platform) and Python Buddy (gamified Python learning platform), alongside Vision Transformer and ML prototypes.', 
     icon: <Star size={20} strokeWidth={1} /> 
   },
 ]
@@ -53,27 +53,27 @@ const skillCategories = [
   {
     title: 'MACHINE LEARNING',
     icon: <Cpu size={24} strokeWidth={1} />,
-    skills: ['Scikit-learn', 'Random Forest', 'AdaBoost', 'K-Means', 'DBSCAN', 'Model Evaluation Metrics']
+    skills: ['Scikit-learn', 'Random Forest', 'Decision Tree', 'Custom Perceptron', 'TF-IDF Retrieval', 'Model Evaluation']
   },
   {
     title: 'DEEP LEARNING & VISION',
     icon: <Brain size={24} strokeWidth={1} />,
-    skills: ['TensorFlow / Keras', 'CNN Architectures', 'Transfer Learning', 'Vision Transformers (ViT/Swin)', 'OpenCV']
+    skills: ['PyTorch', 'Hugging Face Transformers', 'Vision Transformers (ViT-B/16)', 'YOLO (LibreYOLO9m)', 'ConvNeXt-Tiny', 'Tesseract OCR']
   },
   {
     title: 'AI & LLM INTEGRATION',
     icon: <Bot size={24} strokeWidth={1} />,
-    skills: ['Gemini API', 'Groq API', 'OpenRouter', 'Structured Outputs', 'Prompt Design', 'TF-IDF Retrieval']
+    skills: ['Gemini API', 'Groq API', 'OpenRouter', 'Structured Outputs', 'Prompt Design', 'PDF/DOCX Extraction']
   },
   {
     title: 'WEB & BACKEND APIS',
     icon: <Layers size={24} strokeWidth={1} />,
-    skills: ['React.js / Vite', 'Node.js / Express', 'FastAPI', 'Flask', 'Gradio', 'REST APIs', 'JWT & Bcrypt']
+    skills: ['React.js / Vite', 'Node.js / Express', 'FastAPI', 'Flask', 'Celery & Redis', 'REST APIs', 'JWT & Bcrypt']
   },
   {
     title: 'DATABASE & DEPLOYMENT',
     icon: <Database size={24} strokeWidth={1} />,
-    skills: ['MongoDB', 'PostgreSQL / Supabase', 'Git & GitHub', 'Vercel Deployment', 'Railway']
+    skills: ['MongoDB', 'PostgreSQL / Supabase', 'SQLite', 'Git & GitHub', 'Vercel Deployment']
   },
 ]
 
@@ -85,8 +85,8 @@ const funFacts = [
   },
   {
     icon: <Brain size={32} strokeWidth={1} />,
-    title: 'Benchmarks Obsessed',
-    desc: 'I don\'t just pick a model — I compare it. ViT vs CNN, Random Forest vs AdaBoost: I want to know why one beats the other.',
+    title: 'Evaluation-Focused',
+    desc: 'I care about choosing the right model for the problem — comparing architectures, checking edge cases, and documenting what a prototype actually proves.',
   },
   {
     icon: <BookOpen size={32} strokeWidth={1} />,
@@ -95,8 +95,8 @@ const funFacts = [
   },
   {
     icon: <Globe size={32} strokeWidth={1} />,
-    title: 'Purpose-Driven Projects',
-    desc: 'Every project targets a real problem: hiring bias, medical imaging gaps, farming blindspots. I don\'t build toy apps.',
+    title: 'Problem-Oriented Work',
+    desc: 'My projects focus on real application areas — candidate screening support, plant disease identification, air quality classification, and IT troubleshooting. Each one was built to explore a concrete use case.',
   },
 ]
 
@@ -125,10 +125,10 @@ export default function About() {
               transition={{ delay: 0.4 }}
             >
               <h1 className="about-hero__title">
-                AI/ML &amp; Full-Stack Engineer, Digital Skills Instructor
+                Applied AI &amp; Full-Stack Software Engineer, IT Instructor
               </h1>
               <p className="about-hero__desc">
-                I'm <strong>Ayesha Rasheed</strong> — a Computer Science graduate (GCUF, CGPA 3.58) with hands-on experience building Python-based machine-learning prototypes, AI/LLM-enabled web applications, computer-vision experiments, and scalable web interfaces.
+                I'm <strong>Ayesha Rasheed</strong> — a Computer Science graduate (GCUF, CGPA 3.59/4.00, 1st Position Holder &amp; Gold Medalist) with hands-on experience building Python-based machine-learning applications, AI/LLM-enabled web systems, computer-vision experiments, and full-stack web interfaces.
               </p>
               <p className="about-hero__desc" style={{ marginTop: '1rem' }}>
                 Alongside building software like <em>SmartHire AI</em> and <em>Python Buddy</em>, I serve as an IT Instructor at the Akhuwat Foundation IT Center, where I have guided 273+ learners in digital literacy, computer fundamentals, and practical AI productivity tools.

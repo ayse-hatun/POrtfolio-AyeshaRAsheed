@@ -11,38 +11,38 @@ const services = [
   {
     id: '01',
     title: 'AI & LLM INTEGRATION',
-    desc: 'I built SmartHire AI — a real recruitment tool that connects Groq, Gemini, and OpenRouter with automatic fallback when one model goes down. I handle structured JSON outputs, prompt tuning, and offline workflows so the system keeps working when APIs don\'t.',
+    desc: 'I built SmartHire AI — an AI-assisted resume screening platform that connects Groq, Gemini, and OpenRouter with automatic provider fallback. I work with structured JSON outputs, prompt design, and fallback handling to support human decision-making.',
   },
   {
     id: '02',
     title: 'COMPUTER VISION & DEEP LEARNING',
-    desc: 'I\'ve trained Vision Transformers (ViT & Swin) on medical imaging datasets and plant disease classification. I work with transfer learning, self-attention maps, and CNNs — building research prototypes that actually run inference.',
+    desc: 'I have trained Vision Transformers (ViT-B/16) on plant disease and dermatological image classification prototypes, and worked with YOLO and ConvNeXt-Tiny pipelines — building inference interfaces with Flask and FastAPI.',
   },
   {
     id: '03',
     title: 'FULL-STACK & API ENGINEERING',
-    desc: 'I ship full products — React + Vite frontends, Node/Express or FastAPI backends, MongoDB and Supabase for data, JWT auth, and Vercel deployments. Python Buddy is live at pythonbuddy.vercel.app. SmartHire is live at smarthire-rust.vercel.app.',
+    desc: 'I build full-stack web applications with React + Vite frontends, Node/Express or FastAPI/Flask backends, MongoDB and PostgreSQL/Supabase for data, and JWT auth. SmartHire AI and Python Buddy are live on Vercel.',
   },
   {
     id: '04',
     title: 'TEACHING & TECHNICAL TRAINING',
-    desc: 'I run hands-on classes at Akhuwat Foundation IT Center in Kasur — computer fundamentals, digital tools, and practical AI workshops. 273 learners, 100% completion. I write curriculum from scratch and I know which concepts trip beginners up.',
+    desc: 'I run hands-on classes at Akhuwat Foundation IT Center in Kasur — computer fundamentals, digital tools, and practical AI workshops. 273+ learners trained with a 100% completion rate. I write curriculum from scratch and know which concepts trip beginners up.',
   },
 ]
 
 // Projects shown as 3D hardcovers in the hero
 const HERO_PROJECTS = [
-  { label: 'Featured project', title: 'SmartHire AI', coverLines: ['Smart', 'Hire', 'AI'], topics: ['LLMs', 'Node.js', 'React'], art: 'sunrise', colors: { cover: '#f6dfe5', type: '#150e11', spine: '#881337' }, chapter: 'Case study', chapterTitle: 'Never down', text: 'A recruiting tool that scores resumes against job criteria. When one LLM provider fails, Groq, Gemini or OpenRouter takes over, so the product keeps working.' },
-  { label: 'Also built', title: 'Python Buddy', coverLines: ['Python', 'Buddy'], topics: ['Gradio', 'Gemini', 'EdTech'], art: 'lamp', colors: { cover: '#d3e3d2', type: '#150e11', spine: '#8fb59a' }, chapter: 'Case study', chapterTitle: 'Learn by questing', text: 'A gamified Python tutor with XP, quizzes and an AI that explains your bugs, built for the beginners I teach.' },
-  { label: 'Also built', title: 'LeafCheck', coverLines: ['Leaf', 'Check'], topics: ['CNN', 'Flask', 'Vision'], art: 'path', colors: { cover: '#e2daf0', type: '#150e11', spine: '#b4a6d8' }, chapter: 'Case study', chapterTitle: 'Photo to diagnosis', text: 'Photograph a leaf, get a diagnosis. A CNN with transfer learning behind a small Flask interface.' },
-  { label: 'Also built', title: 'Pigment ViT', coverLines: ['Pigment', 'ViT'], topics: ['PyTorch', 'ViT', 'Swin'], art: 'days', colors: { cover: '#efe6dc', type: '#150e11', spine: '#c81e4b' }, chapter: 'Case study', chapterTitle: 'What the model sees', text: 'Vision Transformers on dermatology images, with attention maps that show what the model looks at, not just what it predicts.' },
+  { label: 'Featured project', title: 'SmartHire AI', coverLines: ['Smart', 'Hire', 'AI'], topics: ['LLMs', 'Node.js', 'React'], art: 'sunrise', colors: { cover: '#f6dfe5', type: '#150e11', spine: '#881337' }, chapter: 'Case study', chapterTitle: 'Decision support', text: 'An AI-assisted resume screening platform that compares resumes against job criteria using Groq, Gemini, or OpenRouter with provider fallback.' },
+  { label: 'Also built', title: 'Python Buddy', coverLines: ['Python', 'Buddy'], topics: ['FastAPI', 'Gemini', 'EdTech'], art: 'lamp', colors: { cover: '#d3e3d2', type: '#150e11', spine: '#8fb59a' }, chapter: 'Case study', chapterTitle: 'Learn by questing', text: 'A gamified Python tutor with XP, badges, streaks, quizzes, and AI debugging feedback, powered by FastAPI, Gemini, and OpenRouter.' },
+  { label: 'Also built', title: 'LeafCheck', coverLines: ['Leaf', 'Check'], topics: ['ViT-B/16', 'Flask', 'Vision'], art: 'path', colors: { cover: '#e2daf0', type: '#150e11', spine: '#b4a6d8' }, chapter: 'Case study', chapterTitle: 'Leaf classification', text: 'Classifies potato leaf conditions (early blight, late blight, healthy) using ViT-B/16 and Hugging Face Transformers behind a Flask interface.' },
+  { label: 'Also built', title: 'Pigment ViT', coverLines: ['Pigment', 'ViT'], topics: ['PyTorch', 'ViT-B/16', 'Flask'], art: 'days', colors: { cover: '#efe6dc', type: '#150e11', spine: '#c81e4b' }, chapter: 'Case study', chapterTitle: 'What the model sees', text: 'A non-diagnostic ViT-B/16 research prototype for healthy skin vs. vitiligo classification with self-attention visualisations.' },
 ]
 
 const stats = [
   { value: '273+', label: 'Learners Trained', side: 'left' },
-  { value: '10+',  label: 'Projects Shipped', side: 'left' },
-  { value: '3.58', label: 'CGPA — GCUF CS', side: 'right' },
-  { value: '2',    label: 'Live Products', side: 'right' },
+  { value: String(projects.length), label: 'AI & ML Projects', side: 'left' },
+  { value: '3.59', label: 'CGPA · 1st Position & Gold Medalist', side: 'right' },
+  { value: String(projects.filter(p => p.deployed).length), label: 'Live Web Apps', side: 'right' },
 ]
 
 const statsLeft  = stats.filter(s => s.side === 'left')
@@ -70,9 +70,9 @@ export default function Home() {
         status={{ label: 'Open to work', detail: 'AI Engineer · ML Engineer · Full-Stack' }}
         name={{ first: 'Ayesha', last: 'Rasheed' }}
         intro={{
-          roles: ['AI/ML', 'Full-Stack', 'Instructor'],
-          headline: ['AI tools that get', 'people hired, and', 'teach them Python.'],
-          description: 'CS graduate from GCUF. I build LLM and computer-vision products, ship them live, and teach 273 learners the tech I build.',
+          roles: ['Applied AI', 'Full-Stack', 'Instructor'],
+          headline: ['Applied AI systems,', 'full-stack apps, and', 'hands-on teaching.'],
+          description: 'CS graduate from GCUF (CGPA 3.59/4.00, 1st Position Holder & Gold Medalist). I build practical AI-enabled applications, ML prototypes, and full-stack software — and teach 273+ learners.',
         }}
         cta={{ label: 'Download CV', href: '/uploads/Ayesha_rasheed_AIML_Engineer.pdf', download: 'Ayesha_Rasheed_CV.pdf' }}
         portrait={{ src: '/assets/portrait-hero.webp', width: 640, height: 880, alt: 'Ayesha Rasheed in a sage abaya and burgundy floral hijab, lifting her sunglasses' }}
@@ -86,9 +86,9 @@ export default function Home() {
           seal: 'A',
           sealing: 'On its way to you',
           messages: [
-            'I build AI features that keep working when an API goes down.',
-            'I have taught 273 learners to use the tech I ship.',
-            'I compare models properly: ViT against CNN, with numbers.',
+            'I build AI integrations with multi-provider fallback when an API goes down.',
+            'I have taught 273+ learners to use digital and AI tools.',
+            'I build full-stack web apps and ML prototypes from API to UI.',
             'I am looking for AI Engineer, ML Engineer, or Full-Stack roles. Let’s talk.',
           ],
           counter: 'Note',
@@ -145,8 +145,8 @@ export default function Home() {
           <div className="about-inspo__header">
             <span className="about-inspo__pill uppercase-sm">ABOUT ME</span>
             <h2 className="about-inspo__headline">
-              CS graduate from GCUF who builds real AI systems,
-              ships live products, and teaches people how to use them.
+              CS graduate from GCUF building practical AI-enabled
+              applications, full-stack systems, and teaching 273+ learners.
             </h2>
           </div>
 

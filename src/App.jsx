@@ -1,5 +1,5 @@
 import { Routes, Route, useLocation } from 'react-router-dom'
-import { AnimatePresence, motion } from 'framer-motion'
+import { AnimatePresence, motion, MotionConfig } from 'framer-motion'
 import Navbar from './components/Navbar'
 import Footer from './components/Footer'
 import CustomCursor from './components/CustomCursor'
@@ -12,7 +12,7 @@ export default function App() {
   const location = useLocation()
 
   return (
-    <>
+    <MotionConfig reducedMotion="user">
       <CustomCursor />
       <Navbar />
       
@@ -69,6 +69,6 @@ export default function App() {
           />
         </motion.div>
       </AnimatePresence>
-    </>
+    </MotionConfig>
   )
 }

@@ -7,12 +7,18 @@ import { fadeUp, staggerContainer } from '../utils/motion'
 import Magnetic from '../components/Magnetic'
 import './Contact.css'
 
-// ── EmailJS credentials ──
-// Sign up at emailjs.com (free tier: 200 emails/month)
-// Replace these values with your actual EmailJS service/template/public key
-const EMAILJS_SERVICE_ID  = import.meta.env.VITE_EMAILJS_SERVICE_ID  || 'YOUR_SERVICE_ID'
-const EMAILJS_TEMPLATE_ID = import.meta.env.VITE_EMAILJS_TEMPLATE_ID || 'YOUR_TEMPLATE_ID'
-const EMAILJS_PUBLIC_KEY  = import.meta.env.VITE_EMAILJS_PUBLIC_KEY  || 'YOUR_PUBLIC_KEY'
+const EMAILJS_SERVICE_ID  = import.meta.env.VITE_EMAILJS_SERVICE_ID
+const EMAILJS_TEMPLATE_ID = import.meta.env.VITE_EMAILJS_TEMPLATE_ID
+const EMAILJS_PUBLIC_KEY  = import.meta.env.VITE_EMAILJS_PUBLIC_KEY
+
+const isEmailConfigured = Boolean(
+  EMAILJS_SERVICE_ID &&
+  EMAILJS_TEMPLATE_ID &&
+  EMAILJS_PUBLIC_KEY &&
+  !EMAILJS_SERVICE_ID.startsWith('YOUR_') &&
+  !EMAILJS_TEMPLATE_ID.startsWith('YOUR_') &&
+  !EMAILJS_PUBLIC_KEY.startsWith('YOUR_')
+)
 
 const contactInfo = [
   {
@@ -60,17 +66,41 @@ export default function Contact() {
 
   const handleSubmit = async e => {
     e.preventDefault()
-    setStatus('loading')
     setErrorMsg('')
+
+    const name = formData.name.trim()
+    const email = formData.email.trim()
+    const subject = formData.subject.trim()
+    const message = formData.message.trim()
+
+    if (!name || !email || !subject || !message) {
+      setErrorMsg('Please fill in your name, email, subject, and message before sending.')
+      setStatus('error')
+      return
+    }
+
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      setErrorMsg('Please enter a valid email address.')
+      setStatus('error')
+      return
+    }
+
+    if (!isEmailConfigured) {
+      setErrorMsg('Contact form is not configured yet. Please email me directly at ayesharasheedkhan64@gmail.com')
+      setStatus('error')
+      return
+    }
+
+    setStatus('loading')
 
     // EmailJS template variables — match these to your EmailJS template
     const templateParams = {
-      from_name:    formData.name,
-      from_email:   formData.email,
-      subject:      formData.subject,
-      message:      formData.message,
+      from_name:    name,
+      from_email:   email,
+      subject,
+      message,
       to_name:      'Ayesha',
-      reply_to:     formData.email,
+      reply_to:     email,
     }
 
     try {
@@ -192,6 +222,8 @@ export default function Contact() {
                 {status === 'error' && (
                   <motion.div
                     className="contact-form-error"
+                    role="alert"
+                    aria-live="polite"
                     initial={{ opacity: 0, y: -8 }}
                     animate={{ opacity: 1, y: 0 }}
                   >

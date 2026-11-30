@@ -177,7 +177,7 @@ export default function Home() {
                 className="about-inspo__download-badge"
                 target="_blank"
                 rel="noopener noreferrer"
-                download="Ayesha_Rasheed_AIML_Engineer.pdf"
+                download="Ayesha_Rasheed_CV.pdf"
                 title="Download CV"
               >
                 <span className="badge-cv-label">GET<br />MY CV</span>

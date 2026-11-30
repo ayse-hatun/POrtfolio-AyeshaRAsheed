@@ -1,7 +1,7 @@
 AYESHA RASHEED
 AI/ML & Full-Stack Engineer | MERN Stack | LLM Integration
 Kasur, Punjab, Pakistan | github.com/ayse-hatun | linkedin.com/in/ayesha-rasheed-khan
-Portfolio: https://portfolio-ayesha-rasheed.vercel.app/ | Python Buddy: https://pythonbuddy.vercel.app/ | SmartHire AI: https://smarthire-rust.vercel.app/
+Portfolio: https://ayesha-rasheed.vercel.app/ | Python Buddy: https://pythonbuddy.vercel.app/ | SmartHire AI: https://smarthire-rust.vercel.app/
 PROFESSIONAL SUMMARY
 Computer Science graduate (CGPA 3.58/4.00) with hands-on project experience building Python-based machine-learning prototypes, AI/LLM-enabled applications, computer-vision experiments, and web interfaces. Projects span classification, clustering, retrieval-based support chatbots, LLM-assisted resume screening, and AI-assisted learning tools. Combines practical development work with experience training 273+ learners in digital skills. Seeking junior Python, applied AI/ML, or AI application development opportunities.
 TECHNICAL SKILLS
